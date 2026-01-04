@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | Alpha Optique</title>
+    <style>
+        :root {
+            --primary: #0a3d62;
+            --primary-light: #1e5799;
+            --secondary: #f9ca24;
+            --secondary-dark: #f0932b;
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            border: none;
+            border-radius: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(249, 202, 36, 0.3);
+        }
+        
+        .error {
+            color: #d63031;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>Alpha Optique</h1>
+            <p>لوحة التحكم الإدارية</p>
+        </div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <button type="submit">تسجيل الدخول</button>
+            <div id="errorMessage" class="error"></div>
+        </form>
+        
+        <div class="back-link">
+            <a href="index.html">← العودة إلى الموقع الرئيسي</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // التحقق إذا كان المستخدم مسجل دخول بالفعل
+            if (localStorage.getItem('alphaOptiqueLoggedIn') === 'true') {
+                window.location.href = 'admin.html';
+            }
+            
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const errorElement = document.getElementById('errorMessage');
+                
+                // بيانات تسجيل الدخول الافتراضية (يمكن تغييرها)
+                const defaultUsername = 'admin';
+                const defaultPassword = 'admin123';
+                
+                if (username === defaultUsername && password === defaultPassword) {
+                    // حفظ حالة تسجيل الدخول
+                    localStorage.setItem('alphaOptiqueLoggedIn', 'true');
+                    localStorage.setItem('alphaOptiqueAdminName', 'مدير النظام');
+                    
+                    // التوجيه إلى لوحة التحكم
+                    window.location.href = 'admin.html';
+                } else {
+                    errorElement.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
